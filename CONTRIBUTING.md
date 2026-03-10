@@ -19,15 +19,16 @@ python manage.py runserver
 Webloom is split into three packages:
 
 - `webloom`: public API layer and convenience imports.
-- `webloom_core`: core HTML DSL (`Element`, tags, `Style`, `Page`, rendering).
+- `webloom_core`: core HTML DSL (`Element`, full HTML tag catalog, `Style`, `ResponsiveStyle`, `Page`, rendering).
 - `webloom_django`: optional Django bridge (`WebloomPageView`, template tags, shortcuts).
 
 ### Rendering flow
 
-1. You compose a tree of class-based elements (`Div`, `H1`, `Section`, etc.).
+1. You compose a tree of class-based elements (all standard HTML tags are available).
 2. `Style` objects are converted to inline CSS (`snake_case -> kebab-case`).
-3. `Page` wraps content into a full HTML document with defaults (`doctype`, `meta`, `title`).
-4. Renderer outputs readable HTML (pretty mode by default).
+3. `ResponsiveStyle` compiles to generated CSS classes with media queries (breakpoints).
+4. `Page` injects generated responsive CSS into `<style>` in `<head>` when needed.
+5. Renderer outputs readable HTML (pretty mode by default).
 
 ### Django integration flow
 
@@ -52,22 +53,6 @@ python -m build
 python -m twine check dist/webloom-*
 cd examples/django_demo
 python manage.py check
-```
-
-## Publishing
-
-Use `.env` in repo root:
-
-```env
-PYPI_API_TOKEN=pypi-...
-TEST_PYPI_API_TOKEN=pypi-...
-```
-
-Then:
-
-```powershell
-./publish.ps1 -TestPyPI
-./publish.ps1
 ```
 
 ## Pull Request Checklist

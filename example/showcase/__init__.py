@@ -1,0 +1,1 @@
+"""Webloom showcase Django app."""
