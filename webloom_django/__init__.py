@@ -1,0 +1,1 @@
+default_app_config = "webloom_django.apps.WebloomDjangoConfig"

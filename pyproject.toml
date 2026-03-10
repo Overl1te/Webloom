@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webloom"
+version = "0.1.1"
+description = "Webloom: Python-first HTML/CSS DSL with optional Django integration"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "maksi" }
+]
+keywords = ["webloom", "python", "html", "css", "django", "ui", "dsl"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+django = [
+  "Django>=5.0",
+]
+
+[project.urls]
+Homepage = "https://pypi.org/project/webloom/"
+Documentation = "https://pypi.org/project/webloom/"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["webloom*", "webloom_core*", "webloom_django*"]
+exclude = ["examples*", "tests*"]
